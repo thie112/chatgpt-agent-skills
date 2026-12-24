@@ -1,6 +1,6 @@
 # ChatGPT Agent Skills
 
-A practical, provider-neutral collection of reusable agent skills in the `SKILL.md` format.
+A practical, provider-neutral collection of reusable agent skills in the SKILL.md format.
 
 ## Included skills
 
@@ -11,10 +11,11 @@ A practical, provider-neutral collection of reusable agent skills in the `SKILL.
 | [context-optimizer](skills/context-optimizer/SKILL.md) | Manage context, memory, evidence, and continuity. |
 | [quality-assurance](skills/quality-assurance/SKILL.md) | Design and execute proportionate verification plans. |
 | [task-tool-router](skills/task-tool-router/SKILL.md) | Break down tasks and select suitable tools and workflows. |
+| [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | Coordinate Android and cloud AI workflows with cost and approval gates. |
 
 ## Compatibility
 
-These skills use the open Agent Skills-style directory convention: each skill is a folder containing a `SKILL.md` with YAML frontmatter (`name` and `description`). They are intended for agent runtimes that explicitly support this format. A GitHub repository connection alone does **not** install or activate skills inside ChatGPT.
+These skills use the open Agent Skills-style directory convention: each skill is a folder containing a SKILL.md with YAML frontmatter (name and description). They are intended for agent runtimes that explicitly support this format. A GitHub repository connection alone does not install or activate skills inside ChatGPT.
 
 ## Use
 
@@ -40,29 +41,28 @@ The skill instructions are written in English for broad runtime compatibility. A
 
 ## Status
 
-Initial baseline release: `0.1.0`. Review each skill and adapt it to the target agent runtime before deployment.
-
+Initial baseline release: 0.1.0. Review each skill and adapt it to the target agent runtime before deployment.
 
 ## Runtime-ready layouts
 
-The canonical source files remain under `skills/`. Runtime-specific copies are provided:
+The canonical source files remain under skills/. Runtime-specific copies are provided:
 
-- `.agents/skills/`: shared discovery location for Codex and Gemini CLI.
-- `.claude/skills/`: Claude Code project-level discovery location.
+- .agents/skills/: shared discovery location for Codex and Gemini CLI.
+- .claude/skills/: Claude Code project-level discovery location.
 
-Keep these copies synchronized with `skills/` when editing a skill. They are duplicate files (not symlinks), so review all three locations when updating content.
+Keep these copies synchronized with skills/ when editing a skill. They are duplicate files (not symlinks), so review all three locations when updating content.
 
 ### Codex
 
-Clone this repository and open the project with Codex. Codex scans `.agents/skills` locations in the current project path. Use `/skills` or `$skill-name` to inspect/invoke skills.
+Clone this repository and open the project with Codex. Codex scans .agents/skills locations in the current project path. Use /skills or $skill-name to inspect/invoke skills.
 
 ### Gemini CLI
 
-Clone this repository, open the repository directory in Gemini CLI, and run `/skills list`. Gemini CLI discovers skills from the `.agents/skills` alias. Use `/skills reload` after changes if necessary. Skill activation may request consent.
+Clone this repository, open the repository directory in Gemini CLI, and run /skills list. Gemini CLI discovers skills from the .agents/skills alias. Use /skills reload after changes if necessary. Skill activation may request consent.
 
 ### Claude Code
 
-Clone this repository and open it as the project. Claude Code discovers project skills under `.claude/skills/`. Use `/coding-debugging`, `/code-review-security`, `/context-optimizer`, `/quality-assurance`, or `/task-tool-router`, or allow automatic invocation.
+Claude Code discovers project skills under .claude/skills/. Use /coding-debugging, /code-review-security, /context-optimizer, /quality-assurance, or /task-tool-router, or allow automatic invocation. The new android-cloud-ai-orchestrator Skill is available in the same location.
 
 ### ChatGPT
 
@@ -71,3 +71,7 @@ OpenAI's current documentation describes standalone skills in the ChatGPT deskto
 ### Gemini web app and Claude web app
 
 Do not assume that a GitHub repository automatically installs local CLI skills into consumer web chats. Use the product's documented skill/plugin upload or distribution mechanism where available. For API-based orchestration, pass the relevant skill instructions as scoped system/developer context through the orchestrator instead of claiming native skill installation.
+
+## Android + Cloud implementation
+
+See the architecture and deployment plan in docs/ANDROID-CLOUD-AI-ECOSYSTEM.md, acceptance tests in tests/ecosystem-acceptance-tests.md, and the orchestrator Skill in skills/android-cloud-ai-orchestrator/SKILL.md. This is a design and source package, not a claim that Make, Claude, Gemini, or MarkItDown have been connected or installed.
