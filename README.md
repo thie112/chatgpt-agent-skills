@@ -41,3 +41,33 @@ The skill instructions are written in English for broad runtime compatibility. A
 ## Status
 
 Initial baseline release: `0.1.0`. Review each skill and adapt it to the target agent runtime before deployment.
+
+
+## Runtime-ready layouts
+
+The canonical source files remain under `skills/`. Runtime-specific copies are provided:
+
+- `.agents/skills/`: shared discovery location for Codex and Gemini CLI.
+- `.claude/skills/`: Claude Code project-level discovery location.
+
+Keep these copies synchronized with `skills/` when editing a skill. They are duplicate files (not symlinks), so review all three locations when updating content.
+
+### Codex
+
+Clone this repository and open the project with Codex. Codex scans `.agents/skills` locations in the current project path. Use `/skills` or `$skill-name` to inspect/invoke skills.
+
+### Gemini CLI
+
+Clone this repository, open the repository directory in Gemini CLI, and run `/skills list`. Gemini CLI discovers skills from the `.agents/skills` alias. Use `/skills reload` after changes if necessary. Skill activation may request consent.
+
+### Claude Code
+
+Clone this repository and open it as the project. Claude Code discovers project skills under `.claude/skills/`. Use `/coding-debugging`, `/code-review-security`, `/context-optimizer`, `/quality-assurance`, or `/task-tool-router`, or allow automatic invocation.
+
+### ChatGPT
+
+OpenAI's current documentation describes standalone skills in the ChatGPT desktop app, Codex CLI, and IDE extension; skills bundled in plugins are available in ChatGPT web, desktop, and mobile. A GitHub connection by itself does not install a skill. For ChatGPT mobile/web, a plugin distribution package may be required; this repository is not yet packaged as an OpenAI plugin.
+
+### Gemini web app and Claude web app
+
+Do not assume that a GitHub repository automatically installs local CLI skills into consumer web chats. Use the product's documented skill/plugin upload or distribution mechanism where available. For API-based orchestration, pass the relevant skill instructions as scoped system/developer context through the orchestrator instead of claiming native skill installation.
