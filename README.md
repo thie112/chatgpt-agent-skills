@@ -1,6 +1,6 @@
 # ChatGPT Agent Skills
 
-A practical, provider-neutral collection of reusable agent skills in the SKILL.md format.
+Provider-neutral, reusable Agent Skills and small utilities for Android-first and compatible CLI agent workflows.
 
 ## Included skills
 
@@ -11,67 +11,50 @@ A practical, provider-neutral collection of reusable agent skills in the SKILL.m
 | [context-optimizer](skills/context-optimizer/SKILL.md) | Manage context, memory, evidence, and continuity. |
 | [quality-assurance](skills/quality-assurance/SKILL.md) | Design and execute proportionate verification plans. |
 | [task-tool-router](skills/task-tool-router/SKILL.md) | Break down tasks and select suitable tools and workflows. |
-| [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | Coordinate Android and cloud AI workflows with cost and approval gates. |
+| [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | Android-first orchestration with local-first, cost and approval gates. |
 
-## Compatibility
+## Install on Android / Termux
 
-These skills use the open Agent Skills-style directory convention: each skill is a folder containing a SKILL.md with YAML frontmatter (name and description). They are intended for agent runtimes that explicitly support this format. A GitHub repository connection alone does not install or activate skills inside ChatGPT.
+1. Install Termux from its trusted official distribution source.
+2. Open Termux and install Git if needed:
+   `pkg update && pkg install git`
+3. Download this repository and run the reviewed installer:
+   ```sh
+   git clone --depth=1 --branch feat/android-cloud-ai-ecosystem https://github.com/thie112/chatgpt-agent-skills.git
+   bash chatgpt-agent-skills/scripts/install-termux.sh
+   ```
+4. The installer copies Skills into `~/.agents/skills/` (Codex/Gemini CLI) and `~/.claude/skills/` (Claude Code).
+5. It does not install the CLI applications themselves. It preserves any existing Skill folder that differs and reports a conflict rather than overwriting it.
 
-## Use
+To update, rerun the installer from the repository checkout. The script fetches the selected branch and rechecks existing destinations.
 
-1. Clone or download this repository.
-2. Copy the skill folder(s) into the skills directory supported by your agent runtime.
-3. Follow that runtime's documentation to enable or discover skills.
-4. Test the skill with a representative task before relying on it.
+## Compatibility and important limitations
 
-No skill in this repository should be treated as permission to run commands, access accounts, change settings, publish content, or transmit data. The agent must follow the user's authorization and the host runtime's safety controls.
+These Skills use the Agent Skills-style directory convention: each skill folder contains a `SKILL.md` with YAML frontmatter. Only runtimes that support this format and discovery paths can load them.
 
-## Design principles
+- Codex and Gemini CLI: `~/.agents/skills/`
+- Claude Code: `~/.claude/skills/`
+- ChatGPT Android: does **not** automatically load arbitrary local Termux `SKILL.md` files. A GitHub connection alone does not install a Skill in the ChatGPT mobile app.
+- Gemini web and Claude web: do not assume local CLI skills are automatically imported into consumer web chats.
 
-- Evidence before conclusions.
-- Ask before consequential or irreversible actions.
-- Never expose credentials or secrets.
-- Prefer minimal, reversible changes.
-- State uncertainty and distinguish observed facts from assumptions.
-- Verify outcomes instead of claiming success prematurely.
+## Validation
 
-## Language
+Run the dependency-free validator from the repository root:
 
-The skill instructions are written in English for broad runtime compatibility. Agents should communicate with the user in the user's preferred language.
+```sh
+python scripts/validate-skills.py
+```
 
-## Status
+GitHub Actions runs the same check on pushes to main/feature branches and pull requests to main. It checks Skill frontmatter, folder names, and exact parity of canonical/runtime copies.
 
-Initial baseline release: 0.1.0. Review each skill and adapt it to the target agent runtime before deployment.
+## Safety and cost
 
-## Runtime-ready layouts
+- No secrets, API keys, or passwords belong in this repository.
+- No paid service, paid trial, or API credit is required to install local Skills.
+- No schedule or background automation is installed.
+- The Termux installer does not require root and does not overwrite conflicting Skill directories.
+- Review scripts before running them; do not pipe remote scripts directly into a shell.
 
-The canonical source files remain under skills/. Runtime-specific copies are provided:
+## Android-first architecture
 
-- .agents/skills/: shared discovery location for Codex and Gemini CLI.
-- .claude/skills/: Claude Code project-level discovery location.
-
-Keep these copies synchronized with skills/ when editing a skill. They are duplicate files (not symlinks), so review all three locations when updating content.
-
-### Codex
-
-Clone this repository and open the project with Codex. Codex scans .agents/skills locations in the current project path. Use /skills or $skill-name to inspect/invoke skills.
-
-### Gemini CLI
-
-Clone this repository, open the repository directory in Gemini CLI, and run /skills list. Gemini CLI discovers skills from the .agents/skills alias. Use /skills reload after changes if necessary. Skill activation may request consent.
-
-### Claude Code
-
-Claude Code discovers project skills under .claude/skills/. Use /coding-debugging, /code-review-security, /context-optimizer, /quality-assurance, or /task-tool-router, or allow automatic invocation. The new android-cloud-ai-orchestrator Skill is available in the same location.
-
-### ChatGPT
-
-OpenAI's current documentation describes standalone skills in the ChatGPT desktop app, Codex CLI, and IDE extension; skills bundled in plugins are available in ChatGPT web, desktop, and mobile. A GitHub connection by itself does not install a skill. For ChatGPT mobile/web, a plugin distribution package may be required; this repository is not yet packaged as an OpenAI plugin.
-
-### Gemini web app and Claude web app
-
-Do not assume that a GitHub repository automatically installs local CLI skills into consumer web chats. Use the product's documented skill/plugin upload or distribution mechanism where available. For API-based orchestration, pass the relevant skill instructions as scoped system/developer context through the orchestrator instead of claiming native skill installation.
-
-## Android + Cloud implementation
-
-See the architecture and deployment plan in docs/ANDROID-CLOUD-AI-ECOSYSTEM.md, acceptance tests in tests/ecosystem-acceptance-tests.md, and the orchestrator Skill in skills/android-cloud-ai-orchestrator/SKILL.md. This is a design and source package, not a claim that Make, Claude, Gemini, or MarkItDown have been connected or installed.
+See [architecture](docs/ANDROID-CLOUD-AI-ECOSYSTEM.md), [acceptance tests](tests/ecosystem-acceptance-tests.md), [orchestrator Skill](skills/android-cloud-ai-orchestrator/SKILL.md), and [Termux installer](scripts/install-termux.sh).
