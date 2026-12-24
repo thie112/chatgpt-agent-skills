@@ -1,86 +1,84 @@
-# Android-first AI workspace
+# ChatGPT-first AI workspace
 
-**Status:** User-approved implementation plan  
+**Status:** User-approved design update  
 **Updated:** 2026-12-24  
-**Platform:** Xiaomi Turbo 3 / Android 16, no root  
-**Budget:** Free-only; no unapproved metered usage  
+**Primary surface:** ChatGPT Android  
+**Budget:** Zero unapproved cost  
 **Execution:** User-initiated/manual; no schedules
 
 ## 1. Target design
 
-Android (ChatGPT app / browser / Termux)
-  - ChatGPT: primary assistant and control plane
-  - Termux: local scripts, Git, Python, document conversion
-  - Compatible CLI agents (optional): Codex, Gemini CLI, Claude Code
-  - GitHub: canonical Skill/script repository and version history
-  - Notion: shared memory, registries, approved decisions and evidence
-  - Optional cloud services: only free or already-approved included quota
+```text
+ChatGPT Android
+  ├─ ChatGPT model and native tools
+  ├─ Connected Notion app → shared memory and project records
+  ├─ Connected GitHub app → repository, branches, PRs, CI
+  └─ Optional web/cloud services → only when free or explicitly approved
+```
 
-Make is not a required component and is excluded from this design unless the user later requests it. No cloud hosting or always-on gateway is required for the initial deployment.
+Default workflow does not require Termux, root, CLI agents, Make, a self-hosted gateway, or a separate cloud server.
 
-## 2. What is actually available
+## 2. Responsibilities
 
-- GitHub connector: connected and authorized; review branch and draft PR have been created.
-- Notion connector: connected; existing AI Skill & Plugin Manager page and existing registries can be updated.
-- ChatGPT Android: primary UI; local files/skills are not automatically installed into the ChatGPT mobile app.
-- Termux: user previously opened the app, but current Python/Git/MarkItDown installation state must be checked on-device before assuming readiness.
-- Firecrawl: connector is available, but credits are finite; use only when needed and check balance first.
-- Claude/Gemini: optional external agents; connection and free quota are not verified in this implementation.
-- MarkItDown: optional local document converter; installation and ARM64 compatibility on this device remain unverified.
+- **ChatGPT:** primary control plane; understand the request, plan, research, analyze files, draft outputs, and invoke available connected apps/tools.
+- **Notion:** shared memory, operating guide, decisions, Skill/Plugin/AI/Test registries, and evidence. Search first; update the existing approved destination.
+- **GitHub:** canonical source for Skill specifications, code, documentation, tests, review branches, and CI.
+- **Web/cloud:** optional capability for tasks that need current public information or a service not available natively. Check pricing, quota, privacy, and permissions before use.
+- **Other LLMs:** Claude/Gemini are optional. Do not call external APIs until connection, quota, data-sharing approval, and cost are verified.
 
-## 3. Repository layout and install targets
+Make is excluded from the current design unless the user explicitly requests it.
 
-Canonical Skills: skills/<skill-name>/SKILL.md
+## 3. Important product boundary
 
-Runtime discovery directories:
-- Codex and Gemini CLI: ~/.agents/skills/
-- Claude Code: ~/.claude/skills/
+A Skill file in GitHub or Notion is a reusable instruction artifact, not an installation package for the ChatGPT Android app. ChatGPT does not automatically import arbitrary `SKILL.md` files from those locations.
 
-The Termux installer copies Skills only into directories that are relevant and safe to create. It does not install agent CLIs, alter ChatGPT, request root, or overwrite conflicting existing Skill directories. If a target Skill exists and differs, the installer reports a conflict and leaves it unchanged.
+Use the Skill as an operating specification in the conversation, or through a supported in-product Plugin/Skill workflow when that capability is available. Connected apps provide only the data and actions granted by their own authorization and product support. Availability can vary by plan, region, account, and interface.
 
-ChatGPT Android cannot consume arbitrary local SKILL.md files from Termux. Use the Skill instructions as reference in ChatGPT, or use a runtime that supports the local Skill directory format.
+## 4. Standard mobile workflow
 
-## 4. Local deployment steps
+1. Start in ChatGPT Android and state the desired outcome.
+2. ChatGPT identifies the relevant Notion project context and searches existing records before proposing new ones.
+3. ChatGPT checks GitHub or other connected apps only when the task needs them.
+4. ChatGPT performs read-only inspection first.
+5. For a write, use the existing approved page/branch and the smallest possible change. Ask before deletion, sharing changes, schema changes, merge, release, deployment, or external publication.
+6. Read back the changed resource and verify it. Run CI/tests when available.
+7. Record the decision, source, date, verification state, and remaining uncertainty in the existing Notion destination when the user has authorized the write.
+8. Report completed, blocked, and unverified work separately.
 
-1. Install/update Termux from a trusted official distribution source.
-2. In Termux, install Git if missing: pkg update && pkg install git.
-3. Clone the repository or run the supplied installer script from the reviewed branch.
-4. The installer checks and copies repository Skills to supported local discovery paths without overwriting conflicts.
-5. In each installed CLI runtime, use its documented skill-list/reload command and run a harmless test prompt.
-6. Keep Termux and CLI packages updated deliberately; do not run unreviewed remote shell scripts with curl | bash.
+## 5. Cost and privacy controls
 
-## 5. Optional document processing
+- Default to existing ChatGPT capability and already-connected apps.
+- No API call to Claude/Gemini, paid crawl, paid hosting, trial, or credit purchase without explicit approval for that cost.
+- Check remaining quota before metered operations; do not assume free tiers are unlimited or permanent.
+- Do not send private Notion data to an external model/service without explicit authorization.
+- Never store API keys, OAuth tokens, passwords, or private keys in Notion or GitHub.
+- No schedules, recurring jobs, or background monitors unless explicitly requested.
 
-MarkItDown can be installed in a Python virtual environment only after checking Python version and package compatibility on Android ARM64. Install only the extras required for the user's actual formats. If native dependencies fail or package support is unclear, use a supported desktop environment or a trusted free converter; do not upload private files without approval.
+## 6. Optional local/CLI workflow
 
-## 6. Optional cloud usage
+Local tools are out of scope for the default mobile setup. The repository may retain legacy Termux and CLI support for a user who explicitly opts in later. Do not ask the user to install Termux or run shell commands as a normal next step.
 
-- Use cloud only when local processing or ChatGPT-native tools cannot meet the requirement.
-- Do not assume any free tier is permanent or unlimited.
-- Do not create a paid trial, buy credits, or call metered APIs without explicit approval.
-- Claude/Gemini multi-agent calls are optional and must be marked unavailable until connection and quota are verified.
-- No scheduled or background automation.
+## 7. Verification states
 
-## 7. Verification
+- **Connected:** the connector is available in the current session.
+- **Partial:** only some required operations are available.
+- **Needs authorization:** provider login or permission is missing.
+- **Not connected:** no usable connection evidence.
+- **Not run / Blocked / Passed / Failed:** use only based on actual operation-level tests and readback.
 
-- Repository CI validates Skill frontmatter, canonical/runtime copy parity, and installer safety.
-- Local installer must be run by the user on the phone; remote GitHub access does not equal device access.
-- Verify installed directory paths and skill discovery in the actual CLI runtime.
-- Verify MarkItDown conversion using a non-sensitive sample file.
-- Record only tests actually run and their evidence.
+A successful login is not proof that the target workflow works.
 
 ## 8. Acceptance criteria
 
-- [x] Review branch contains the orchestrator Skill and architecture.
-- [x] Canonical and runtime copies of the orchestrator Skill are identical.
-- [x] Notion metadata and test records have been created and read back.
-- [ ] Android Termux installer executed successfully on device.
-- [ ] Target CLI runtime discovers the installed Skills.
-- [ ] Optional MarkItDown conversion passes on a sample.
-- [ ] Optional external AI connections and quotas verified, only if needed.
-- [x] No Make dependency, no schedules, no paid service calls in this phase.
-- [x] Existing Notion structure and permissions preserved.
+- [x] ChatGPT is the primary mobile control plane.
+- [x] Notion remains the shared memory and existing structure is preserved.
+- [x] GitHub remains the canonical Skill/source repository.
+- [x] No mandatory Termux, Make, CLI, or cloud-hosting dependency.
+- [x] No paid service, trial, or unapproved metered API call.
+- [x] No schedule or background automation.
+- [ ] Verify Notion and GitHub app actions from the user's actual ChatGPT Android interface, if not already exercised in that interface.
+- [ ] Verify any optional external model/cloud capability only if the user later requests it.
 
 ## 9. Change log
 
-- 2026-12-24: Initial Android-first architecture; Make removed as a dependency; local Termux deployment and optional cloud usage documented.
+- 2026-12-24: Replaced the default Termux/local-first approach with a ChatGPT-first mobile workflow at the user's direction. Kept legacy CLI tooling optional; clarified that GitHub/Notion Skill files do not auto-install into ChatGPT Android.
