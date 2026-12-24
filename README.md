@@ -1,6 +1,6 @@
 # ChatGPT Agent Skills
 
-A practical, provider-neutral collection of reusable agent skills in the `SKILL.md` format.
+Provider-neutral, reusable Agent Skills and operating specifications for ChatGPT-first workflows and compatible agent runtimes.
 
 ## Included skills
 
@@ -11,63 +11,51 @@ A practical, provider-neutral collection of reusable agent skills in the `SKILL.
 | [context-optimizer](skills/context-optimizer/SKILL.md) | Manage context, memory, evidence, and continuity. |
 | [quality-assurance](skills/quality-assurance/SKILL.md) | Design and execute proportionate verification plans. |
 | [task-tool-router](skills/task-tool-router/SKILL.md) | Break down tasks and select suitable tools and workflows. |
+| [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | ChatGPT-first orchestration with connected apps, shared memory, and cost/approval gates. |
 
-## Compatibility
+## Recommended use in ChatGPT
 
-These skills use the open Agent Skills-style directory convention: each skill is a folder containing a `SKILL.md` with YAML frontmatter (`name` and `description`). They are intended for agent runtimes that explicitly support this format. A GitHub repository connection alone does **not** install or activate skills inside ChatGPT.
+1. Open ChatGPT and use the current conversation as the execution workspace.
+2. Connect the Notion and GitHub apps/plugins if available for your account and mobile surface.
+3. Ask ChatGPT to search Notion before creating project notes, and to inspect GitHub before changing repository files.
+4. Refer to the relevant Skill in this repository as an operating specification. ChatGPT does not automatically import arbitrary `SKILL.md` files from GitHub or Notion into the mobile app.
+5. Ask for readback and verification after every external write.
 
-## Use
+Example instruction:
 
-1. Clone or download this repository.
-2. Copy the skill folder(s) into the skills directory supported by your agent runtime.
-3. Follow that runtime's documentation to enable or discover skills.
-4. Test the skill with a representative task before relying on it.
+> Apply the Android + Cloud AI Orchestrator Skill. Work ChatGPT-first, use my connected Notion and GitHub only when available, keep costs at zero, do not use Termux or Make, do not create schedules, preserve Notion structure and permissions, and ask before merges, publishing, or destructive changes.
 
-No skill in this repository should be treated as permission to run commands, access accounts, change settings, publish content, or transmit data. The agent must follow the user's authorization and the host runtime's safety controls.
+## Compatibility and limitations
 
-## Design principles
+- ChatGPT Android is the primary user interface; app/plugin availability and actions vary by plan, region, account, and mobile surface.
+- A GitHub repository stores Skill source and version history; it does not install a Skill into ChatGPT.
+- A Notion page stores shared context and operating guidance; it does not by itself activate an app or grant permissions.
+- Compatible CLI runtimes may support local Skill directories, but local installation is optional and outside the default workflow.
+- Gemini web and Claude web do not automatically import local CLI Skills.
 
-- Evidence before conclusions.
-- Ask before consequential or irreversible actions.
-- Never expose credentials or secrets.
-- Prefer minimal, reversible changes.
-- State uncertainty and distinguish observed facts from assumptions.
-- Verify outcomes instead of claiming success prematurely.
+## Optional legacy local tooling
 
-## Language
+The repository retains a Termux installer for users who explicitly choose a compatible CLI workflow. It is not required by the ChatGPT-first design and must not be suggested as a prerequisite. Review the script and its destinations before running it.
 
-The skill instructions are written in English for broad runtime compatibility. Agents should communicate with the user in the user's preferred language.
+## Validation
 
-## Status
+The dependency-free validator checks Skill frontmatter, folder names, and parity of canonical/runtime copies:
 
-Initial baseline release: `0.1.0`. Review each skill and adapt it to the target agent runtime before deployment.
+```sh
+python3 scripts/validate-skills.py
+```
 
+GitHub Actions runs this check on pushes to main/feature branches and pull requests to main.
 
-## Runtime-ready layouts
+## Safety and cost
 
-The canonical source files remain under `skills/`. Runtime-specific copies are provided:
+- No secrets, API keys, or passwords belong in this repository.
+- No paid service, paid trial, or API credit is required to read the repository or use the operating guidance in ChatGPT.
+- No schedule or background automation is installed.
+- Review scripts before running them; do not pipe remote scripts directly into a shell.
 
-- `.agents/skills/`: shared discovery location for Codex and Gemini CLI.
-- `.claude/skills/`: Claude Code project-level discovery location.
+## Architecture and acceptance tests
 
-Keep these copies synchronized with `skills/` when editing a skill. They are duplicate files (not symlinks), so review all three locations when updating content.
-
-### Codex
-
-Clone this repository and open the project with Codex. Codex scans `.agents/skills` locations in the current project path. Use `/skills` or `$skill-name` to inspect/invoke skills.
-
-### Gemini CLI
-
-Clone this repository, open the repository directory in Gemini CLI, and run `/skills list`. Gemini CLI discovers skills from the `.agents/skills` alias. Use `/skills reload` after changes if necessary. Skill activation may request consent.
-
-### Claude Code
-
-Clone this repository and open it as the project. Claude Code discovers project skills under `.claude/skills/`. Use `/coding-debugging`, `/code-review-security`, `/context-optimizer`, `/quality-assurance`, or `/task-tool-router`, or allow automatic invocation.
-
-### ChatGPT
-
-OpenAI's current documentation describes standalone skills in the ChatGPT desktop app, Codex CLI, and IDE extension; skills bundled in plugins are available in ChatGPT web, desktop, and mobile. A GitHub connection by itself does not install a skill. For ChatGPT mobile/web, a plugin distribution package may be required; this repository is not yet packaged as an OpenAI plugin.
-
-### Gemini web app and Claude web app
-
-Do not assume that a GitHub repository automatically installs local CLI skills into consumer web chats. Use the product's documented skill/plugin upload or distribution mechanism where available. For API-based orchestration, pass the relevant skill instructions as scoped system/developer context through the orchestrator instead of claiming native skill installation.
+- [ChatGPT-first architecture](docs/ANDROID-CLOUD-AI-ECOSYSTEM.md)
+- [Acceptance tests](tests/ecosystem-acceptance-tests.md)
+- [Orchestrator Skill](skills/android-cloud-ai-orchestrator/SKILL.md)
