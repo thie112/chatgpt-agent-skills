@@ -40,9 +40,15 @@ if [ ! -d "$SOURCE_DIR" ]; then
   say "ERROR: repository has no skills/ directory"
   exit 4
 fi
+CURRENT_BRANCH="$(git -C "$WORK_DIR" branch --show-current)"
+if [ "$CURRENT_BRANCH" != "$BRANCH" ]; then
+  say "ERROR: expected branch $BRANCH but found $CURRENT_BRANCH"
+  say "Switch to the reviewed branch before installing."
+  exit 5
+fi
 
 say "Repository: $WORK_DIR"
-say "Branch: $BRANCH (verify with: git -C '$WORK_DIR' branch --show-current)"
+say "Branch: $CURRENT_BRANCH"
 
 # Codex and Gemini CLI user-level discovery location.
 copy_skill_tree "$SOURCE_DIR" "$HOME/.agents/skills"
