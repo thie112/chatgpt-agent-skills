@@ -1,9 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -eu
 
-REPO_URL="https://github.com/thie112/chatgpt-agent-skills.git"
-BRANCH="${1:-feat/android-cloud-ai-ecosystem}"
-WORK_DIR="${TMPDIR:-$HOME/tmp}/chatgpt-agent-skills-install"
+BRANCH="feat/android-cloud-ai-ecosystem"
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+WORK_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 SOURCE_DIR="$WORK_DIR/skills"
 
 say() { printf '%s\n' "$*"; }
@@ -32,16 +32,17 @@ if ! command -v git >/dev/null 2>&1; then
   say "Git is missing. Install it first with: pkg update && pkg install git"
   exit 2
 fi
-
-mkdir -p "$(dirname "$WORK_DIR")"
-if [ -d "$WORK_DIR/.git" ]; then
-  git -C "$WORK_DIR" fetch --depth=1 origin "$BRANCH"
-  git -C "$WORK_DIR" checkout -f FETCH_HEAD
-else
-  git clone --depth=1 --branch "$BRANCH" "$REPO_URL" "$WORK_DIR"
+if ! git -C "$WORK_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  say "ERROR: run this script from a cloned GitHub repository."
+  exit 3
+fi
+if [ ! -d "$SOURCE_DIR" ]; then
+  say "ERROR: repository has no skills/ directory"
+  exit 4
 fi
 
-[ -d "$SOURCE_DIR" ] || { say "ERROR: repository has no skills/ directory"; exit 3; }
+say "Repository: $WORK_DIR"
+say "Branch: $BRANCH (verify with: git -C '$WORK_DIR' branch --show-current)"
 
 # Codex and Gemini CLI user-level discovery location.
 copy_skill_tree "$SOURCE_DIR" "$HOME/.agents/skills"
