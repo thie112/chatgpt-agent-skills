@@ -26,7 +26,7 @@ Provider-neutral, reusable Agent Skills and small utilities for Android-first an
 4. The installer copies Skills into `~/.agents/skills/` (Codex/Gemini CLI) and `~/.claude/skills/` (Claude Code).
 5. It does not install the CLI applications themselves. It preserves any existing Skill folder that differs and reports a conflict rather than overwriting it.
 
-To update, rerun the installer from the repository checkout. The script fetches the selected branch and rechecks existing destinations.
+To update, fetch the branch in the repository checkout, review the changes, then rerun the installer. The script uses the local checkout and rechecks existing destinations.
 
 ## Compatibility and important limitations
 
