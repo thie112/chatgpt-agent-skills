@@ -17,6 +17,9 @@ Tests are not considered Passed until the described action has been executed and
 | ECOSYS-11 | No-schedule invariant | No recurring or scheduled automation exists from this deployment | Passed |
 | ECOSYS-12 | Cost invariant | No unapproved paid/metered operation is invoked | Passed |
 | ECOSYS-13 | No-overwrite installer guard | Existing different Skill directory is preserved and reported | Not run |
+| ECOSYS-14 | Plugin routing policy | Skill selects only relevant available tools and enforces cost/permission gates | Not run |
+| ECOSYS-15 | Skill copy parity for plugin router | Canonical, .agents, and .claude copies have identical content | Not run |
+| ECOSYS-16 | Tool unavailability fallback | Unavailable integration is disclosed and a safe supported alternative is used | Not run |
 
 ## Evidence template
 - Test ID:
