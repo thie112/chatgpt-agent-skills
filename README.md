@@ -12,6 +12,7 @@ Provider-neutral, reusable Agent Skills and operating specifications for ChatGPT
 | [quality-assurance](skills/quality-assurance/SKILL.md) | Design and execute proportionate verification plans. |
 | [task-tool-router](skills/task-tool-router/SKILL.md) | Break down tasks and select suitable tools and workflows. |
 | [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | ChatGPT-first orchestration with connected apps, shared memory, and cost/approval gates. |
+| [plugin-tool-orchestrator](skills/plugin-tool-orchestrator/SKILL.md) | Select and coordinate available plugins/tools with cost, permission, privacy, and verification controls. |
 
 ## Recommended use in ChatGPT
 
@@ -20,6 +21,7 @@ Provider-neutral, reusable Agent Skills and operating specifications for ChatGPT
 3. Ask ChatGPT to search Notion before creating project notes, and to inspect GitHub before changing repository files.
 4. Refer to the relevant Skill in this repository as an operating specification. ChatGPT does not automatically import arbitrary `SKILL.md` files from GitHub or Notion into the mobile app.
 5. Ask for readback and verification after every external write.
+6. Apply the [Plugin and Tool Orchestrator](skills/plugin-tool-orchestrator/SKILL.md) to choose only the integrations that materially improve the task; do not invoke every plugin indiscriminately.
 
 Example instruction:
 
@@ -59,3 +61,4 @@ GitHub Actions runs this check on pushes to main/feature branches and pull reque
 - [ChatGPT-first architecture](docs/ANDROID-CLOUD-AI-ECOSYSTEM.md)
 - [Acceptance tests](tests/ecosystem-acceptance-tests.md)
 - [Orchestrator Skill](skills/android-cloud-ai-orchestrator/SKILL.md)
+- [Plugin and Tool Orchestrator](skills/plugin-tool-orchestrator/SKILL.md)
