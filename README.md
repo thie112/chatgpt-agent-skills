@@ -9,6 +9,7 @@ Provider-neutral, reusable Agent Skills and operating specifications for ChatGPT
 | [plugin-tool-orchestrator](skills/plugin-tool-orchestrator/SKILL.md) | Canonical policy for tool/plugin selection, permissions, cost, privacy, execution, and integration verification. |
 | [task-tool-router](skills/task-tool-router/SKILL.md) | Interpret and decompose requests; plan dependencies and deliverables. |
 | [android-cloud-ai-orchestrator](skills/android-cloud-ai-orchestrator/SKILL.md) | Define ChatGPT-first Android architecture and mobile constraints. |
+| [multi-ai-orchestrator](skills/multi-ai-orchestrator/SKILL.md) | Coordinate independent AI agents, optional Gemini participation, cross-review, and evidence-based synthesis. |
 | [context-optimizer](skills/context-optimizer/SKILL.md) | Select, classify, compress, and hand off context with provenance. |
 | [coding-debugging](skills/coding-debugging/SKILL.md) | Reproduce, diagnose, and minimally fix software defects. |
 | [code-review-security](skills/code-review-security/SKILL.md) | Independently review correctness, security, and reliability. |
@@ -20,8 +21,8 @@ Use one primary Skill for the task domain. Add another only for a distinct respo
 - Tool/plugin selection and external-action policy → Plugin and Tool Orchestrator.
 - Task decomposition and dependency planning → Task and Tool Router.
 - Android-first workspace architecture → Android Cloud AI Orchestrator.
+- Independent AI research, Gemini participation, and cross-review → Multi-AI Orchestrator.
 - Durable Notion storage → Notion knowledge Skill in the shared Notion workspace.
-- Independent multi-agent research and cross-review → Multi-AI Skill in Notion.
 - Debugging and repair → Coding Debugging.
 - Independent code/security review → Code Review and Security.
 - Acceptance and regression testing → Quality Assurance.
@@ -41,6 +42,7 @@ Cross-cutting policy has one owner and is referenced, not copied into every Skil
 - ChatGPT Android is the primary user interface; app/plugin availability and actions vary by plan, region, account, and mobile surface.
 - A GitHub repository stores Skill source and version history; it does not install a Skill into ChatGPT.
 - A Notion page stores shared context and operating guidance; it does not by itself activate an app or grant permissions.
+- The Multi-AI Orchestrator describes how to use Gemini when a real, authorized Gemini interface is available; it does not itself connect to Gemini or make Gemini callable from ChatGPT.
 - Compatible CLI runtimes may support local Skill directories, but local installation is optional.
 - Gemini web and Claude web do not automatically import local CLI Skills.
 
