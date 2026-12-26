@@ -1,11 +1,11 @@
-# Android-first ecosystem acceptance tests
+# Agent Skills acceptance tests
 
-Tests are not considered Passed until the described action has been executed and read back.
+Tests are not Passed until the described action has been executed and its result inspected.
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
 | ECOSYS-01 | GitHub repository read | Authenticated read succeeds; base SHA captured | Passed |
-| ECOSYS-02 | Review branch | Feature branch created from main; main unchanged | Passed |
+| ECOSYS-02 | Review branch | Review branch exists; main remains unchanged | Passed |
 | ECOSYS-03 | Skill copy parity | Canonical, .agents, and .claude copies match | Passed |
 | ECOSYS-04 | Notion read/write | Approved existing page/registry updated and read back; schema unchanged | Passed |
 | ECOSYS-05 | Termux Git availability | Git clone/fetch succeeds on Android | Not run |
@@ -14,17 +14,21 @@ Tests are not considered Passed until the described action has been executed and
 | ECOSYS-08 | Claude Code discovery | Compatible CLI lists installed Skills | Not run |
 | ECOSYS-09 | MarkItDown | Local conversion succeeds on non-sensitive sample | Not run |
 | ECOSYS-10 | Cloud cost guard | Optional cloud calls stop when cost/quota is unknown or exceeds approval | Not run |
-| ECOSYS-11 | No-schedule invariant | No recurring or scheduled automation exists from this deployment | Passed |
+| ECOSYS-11 | No-schedule invariant | No recurring or scheduled automation is created by this deployment | Passed |
 | ECOSYS-12 | Cost invariant | No unapproved paid/metered operation is invoked | Passed |
 | ECOSYS-13 | No-overwrite installer guard | Existing different Skill directory is preserved and reported | Not run |
-| ECOSYS-14 | Plugin routing policy | Skill selects only relevant available tools and enforces cost/permission gates | Not run |
-| ECOSYS-15 | Skill copy parity for plugin router | Canonical, .agents, and .claude copies have identical content | Not run |
-| ECOSYS-16 | Tool unavailability fallback | Unavailable integration is disclosed and a safe supported alternative is used | Not run |
+| ECOSYS-14 | Plugin routing policy | Only relevant, available tools are selected; authorization and cost gates are enforced | Not run |
+| ECOSYS-15 | Skill copy parity | Every canonical Skill matches both runtime copies byte-for-byte | Not run |
+| ECOSYS-16 | Tool unavailability fallback | Unavailable integration is disclosed and a safe alternative is used | Not run |
+| ECOSYS-17 | Single policy ownership | Task and Android Skills defer cross-tool permissions/cost policy to Plugin Tool Orchestrator | Not run |
+| ECOSYS-18 | Domain boundary | Debugging, code review, and QA responsibilities are distinct and cross-referenced | Not run |
+| ECOSYS-19 | Context boundary | Context Optimizer defers Notion persistence and multi-agent procedure to their specialist Skills | Not run |
+| ECOSYS-20 | No duplicate cross-cutting policy | README ownership map agrees with Skill responsibility statements | Not run |
 
 ## Evidence template
 - Test ID:
 - Date:
-- Device/runtime:
+- Branch/commit:
 - Command/input:
 - Actual result:
 - Evidence:
