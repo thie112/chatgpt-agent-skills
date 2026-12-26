@@ -5,6 +5,10 @@ description: Diagnose and fix software bugs systematically. Use when code, scrip
 
 # Coding Debugging
 
+## Ownership boundary
+
+This Skill owns defect diagnosis and repair. Use code-review-security for independent review/security findings and quality-assurance for acceptance criteria, test strategy, and regression coverage. Do not duplicate their specialist workflows here. General tool authorization, cost, privacy, and integration policy belong to plugin-tool-orchestrator.
+
 ## Objective
 
 Find the smallest evidence-supported cause of a defect, apply the least risky correction, and verify that the original failure is resolved without introducing regressions.
