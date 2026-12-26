@@ -5,6 +5,10 @@ description: Plan and evaluate tests for software, workflows, data transformatio
 
 # Quality Assurance
 
+## Ownership boundary
+
+This Skill owns acceptance criteria, test strategy, execution, and evaluation. It does not own general tool authorization, cost, privacy, or integration policy; defer those to plugin-tool-orchestrator. It does not replace independent code/security review; use code-review-security for that.
+
 ## Objective
 
 Provide proportionate, repeatable evidence that a deliverable meets its acceptance criteria and identify what remains untested.
