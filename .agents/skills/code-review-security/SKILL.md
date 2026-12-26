@@ -5,6 +5,10 @@ description: Review code changes for correctness, security vulnerabilities, reli
 
 # Code Review and Security
 
+## Ownership boundary
+
+This Skill owns independent code/security review and findings, not implementation or test execution. Use coding-debugging for repair and quality-assurance for acceptance criteria and regression testing. General tool authorization, cost, privacy, and integration policy belong to plugin-tool-orchestrator.
+
 ## Review priorities
 
 Review in this order:
