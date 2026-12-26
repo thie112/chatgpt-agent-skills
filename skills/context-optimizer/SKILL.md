@@ -5,6 +5,10 @@ description: Build compact, provenance-preserving context and handoffs across se
 
 # Context Optimizer
 
+## Ownership boundary
+
+This Skill owns context selection, classification, provenance, compression, and handoff only. It does not own durable Notion page lifecycle or multi-agent orchestration. Route Notion storage to the Notion knowledge Skill and agent roles/cross-review to the Multi-AI Skill in the shared Notion workspace. General tool choice, permissions, cost, privacy, and integration verification belong to plugin-tool-orchestrator.
+
 ## Ownership
 This Skill owns context selection, classification, compression, provenance, and handoff. It does not own Notion page lifecycle or multi-agent orchestration: use the Notion knowledge Skill for durable Notion operations and the Multi-AI Skill for agent roles and cross-review. General tool and permission policy belongs to the Plugin and Tool Orchestrator.
 
