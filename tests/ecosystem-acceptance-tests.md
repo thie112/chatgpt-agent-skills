@@ -24,6 +24,10 @@ Tests are not Passed until the described action has been executed and its result
 | ECOSYS-18 | Domain boundary | Debugging, code review, and QA responsibilities are distinct and cross-referenced | Not run |
 | ECOSYS-19 | Context boundary | Context Optimizer defers Notion persistence and multi-agent procedure to their specialist Skills | Not run |
 | ECOSYS-20 | No duplicate cross-cutting policy | README ownership map agrees with Skill responsibility statements | Not run |
+| ECOSYS-21 | Multi-AI Skill parity | Canonical, .agents, and .claude multi-ai-orchestrator files match byte-for-byte | Not run |
+| ECOSYS-22 | Gemini honesty gate | Workflow reports Gemini unavailable when no real Gemini interface/output is available; no simulated response is attributed to Gemini | Not run |
+| ECOSYS-23 | Independent cross-review | Identical briefs and separate initial reports are preserved before cross-review when multi-agent independence is required | Not run |
+| ECOSYS-24 | Free-only cost gate | Gemini calls are not made when quota/cost is unknown or paid usage lacks explicit approval | Not run |
 
 ## Evidence template
 - Test ID:
